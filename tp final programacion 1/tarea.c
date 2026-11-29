@@ -1,5 +1,5 @@
 // Archivo: tarea.c
-// Programación I - UTN INSPT 
+// Programación I - UTN INSPT
 // Tarea: sistema de stock en archivo binario (productos.dat)
 //
 // El programa está completo y compila. Completar ÚNICAMENTE el cuerpo de las
@@ -13,31 +13,44 @@
 
 #include "utiles.h"
 
-#define MAX_DESC        30
-#define NO_ENCONTRADO   -1
-#define ERROR_ARCHIVO   -1
-#define NOMBRE_ARCHIVO  "productos.dat"
-#define NOMBRE_TEMP     "productos.tmp"
-#define NOMBRE_EXPORT   "stock.txt"
-#define STOCK_MINIMO    10          // por debajo de este valor el producto se exporta
-#define STOCK_MAX    99999
-#define COD_MIN          1
-#define COD_MAX       9999
-#define ANCHO_LINEA     60
-#define ACTIVO           1
-#define DADO_DE_BAJA     0
+#define MAX_DESC 30
+#define NO_ENCONTRADO -1
+#define ERROR_ARCHIVO -1
+#define NOMBRE_ARCHIVO "productos.dat"
+#define NOMBRE_TEMP "productos.tmp"
+#define NOMBRE_EXPORT "stock.txt"
+#define STOCK_MINIMO 10 // por debajo de este valor el producto se exporta
+#define STOCK_MAX 99999
+#define COD_MIN 1
+#define COD_MAX 9999
+#define ANCHO_LINEA 60
+#define ACTIVO 1
+#define DADO_DE_BAJA 0
 
-enum { OPCION_SALIR = 0, OPCION_ALTA, OPCION_LISTAR, OPCION_CONSULTAR, OPCION_POSICION,
-       OPCION_STOCK, OPCION_BAJA, OPCION_COMPACTAR, OPCION_PRECIO, OPCION_REACTIVAR,
-       OPCION_EXPORTAR, OPCION_BUSCAR_DESC, OPCION_ALTA_AUTO };
+enum
+{
+    OPCION_SALIR = 0,
+    OPCION_ALTA,
+    OPCION_LISTAR,
+    OPCION_CONSULTAR,
+    OPCION_POSICION,
+    OPCION_STOCK,
+    OPCION_BAJA,
+    OPCION_COMPACTAR,
+    OPCION_PRECIO,
+    OPCION_REACTIVAR,
+    OPCION_EXPORTAR,
+    OPCION_BUSCAR_DESC,
+    OPCION_ALTA_AUTO
+};
 
 typedef struct
 {
-    int   codigo;
-    char  descripcion[MAX_DESC];
+    int codigo;
+    char descripcion[MAX_DESC];
     float precio;
-    int   stock;
-    int   activo;          // 1 vigente, 0 dado de baja
+    int stock;
+    int activo; // 1 vigente, 0 dado de baja
 } Producto;
 
 // Prototipos de archivos
@@ -51,11 +64,11 @@ int guardarAlFinal(FILE *arch, Producto prod);
 int actualizarStock(FILE *arch, long posicion, int cantidad);
 int darDeBaja(FILE *arch, long posicion);
 long compactarArchivo(const char *nombreArchivo, const char *nombreTemp);
-int modificarPrecio(FILE *arch, long posicion, float nuevoPrecio);              // TODO 1
-int reactivarProducto(FILE *arch, long posicion);                               // TODO 2
-long exportarStockBajo(FILE *arch, const char *nombreTxt, int stockMinimo);     // TODO 3
-long buscarPorDescripcion(FILE *arch, const char *descripcionBuscada);          // TODO 4
-int generarCodigoUnico(FILE *arch, int minimo, int maximo);                     // TODO 5
+int modificarPrecio(FILE *arch, long posicion, float nuevoPrecio);          // TODO 1
+int reactivarProducto(FILE *arch, long posicion);                           // TODO 2
+long exportarStockBajo(FILE *arch, const char *nombreTxt, int stockMinimo); // TODO 3
+long buscarPorDescripcion(FILE *arch, const char *descripcionBuscada);      // TODO 4
+int generarCodigoUnico(FILE *arch, int minimo, int maximo);                 // TODO 5
 
 // Prototipos de pantalla
 int menu(void);
@@ -82,7 +95,7 @@ int main(void)
 
     limpiaPantalla();
     utf8();
-    srand(time(NULL));   // semilla aleatoria, necesaria para generarCodigoUnico (TODO 5)
+    srand(time(NULL)); // semilla aleatoria, necesaria para generarCodigoUnico (TODO 5)
 
     arch = abrirArchivo(NOMBRE_ARCHIVO);
     if (arch == NULL)
@@ -183,8 +196,8 @@ FILE *abrirArchivo(const char *nombreArchivo)
 // Acceso directo: salta 'posicion' registros desde el inicio
 int leerRegistro(FILE *arch, long posicion, Producto *prod)
 {
-    fseek(arch, posicion * (long)sizeof(Producto), SEEK_SET); //saltamos a esa posicion
-    return fread(prod, sizeof(Producto), 1, arch) == 1; //lee 1 producto
+    fseek(arch, posicion * (long)sizeof(Producto), SEEK_SET); // saltamos a esa posicion
+    return fread(prod, sizeof(Producto), 1, arch) == 1;       // lee 1 producto
 }
 
 // Gemela de leerRegistro: misma posición, pero escribe
@@ -262,8 +275,8 @@ int darDeBaja(FILE *arch, long posicion)
 
     if (leerRegistro(arch, posicion, &prod)) // leo el producto
     {
-        prod.activo = DADO_DE_BAJA; // cambio un campo en memoria
-        ok = escribirRegistro(arch, posicion, prod); //lo escribo en el mismo lugar
+        prod.activo = DADO_DE_BAJA;                  // cambio un campo en memoria
+        ok = escribirRegistro(arch, posicion, prod); // lo escribo en el mismo lugar
     }
     return ok; // 1 salio bien, 0 salio mal
 }
@@ -278,7 +291,7 @@ long compactarArchivo(const char *nombreArchivo, const char *nombreTemp)
     long conservados = ERROR_ARCHIVO;
     size_t leidos;
 
-    origen  = fopen(nombreArchivo, "rb");
+    origen = fopen(nombreArchivo, "rb");
     destino = fopen(nombreTemp, "wb");
     if (origen != NULL && destino != NULL)
     {
@@ -317,14 +330,13 @@ long compactarArchivo(const char *nombreArchivo, const char *nombreTemp)
 /*leo el registro completo , le cambio solo el precio y lo vuelvo a escribir en la misma posicion*/
 int modificarPrecio(FILE *arch, long posicion, float nuevoPrecio)
 {
-    Producto prod; //el struct
+    Producto prod;      // el struct
     int modificado = 0; // 1 es ok, si falla queda en 0 y no afecta ada
 
-    /*le paso la direccion del struct por que voy a tener que modificar una de sus varibles y guardarla*/
-    if (leerRegistro(arch, posicion, &prod)) //leer registro era un fread
+    if (leerRegistro(arch, posicion, &prod)) // leer registro era un fread
     {
-        prod.precio = nuevoPrecio; //el cambio es solo en memoria
-        modificado = escribirRegistro(arch,posicion,prod); //este hace fseek en la misma posicion
+        prod.precio = nuevoPrecio;                           // el cambio es solo en memoria
+        modificado = escribirRegistro(arch, posicion, prod); // este hace fseek en la misma posicion y hace fwrite luego
     }
 
     return modificado;
@@ -335,13 +347,13 @@ int modificarPrecio(FILE *arch, long posicion, float nuevoPrecio)
 // Devuelve 1 si pudo reescribir el registro, 0 si no.
 int reactivarProducto(FILE *arch, long posicion)
 {
-    Producto prod; //el struct
+    Producto prod; // el struct
     int reactivado = 0;
 
-    if (leerRegistro(arch, posicion, &prod)) //leer registro era un fread
+    if (leerRegistro(arch, posicion, &prod)) // leer registro era un fread
     {
-        prod.activo = ACTIVO; //el cambio es solo en memoria
-        reactivado = escribirRegistro(arch,posicion,prod); //este hace fseek en la misma posicion
+        prod.activo = ACTIVO;                                // el cambio es solo en memoria
+        reactivado = escribirRegistro(arch, posicion, prod); // este hace fseek en la misma posicion
     }
 
     return reactivado;
@@ -365,25 +377,25 @@ long exportarStockBajo(FILE *arch, const char *nombreTxt, int stockMinimo)
     */
     FILE *txt;
     Producto prod;
-    size_t leidos; // por que llamo a esta variable? no es lo mismo escribir size_t y ya 
+    size_t leidos; // por que llamo a esta variable? no es lo mismo escribir size_t y ya
     long exportados = ERROR_ARCHIVO;
 
     txt = fopen(nombreTxt, "w");
 
-    if(txt != NULL)
+    if (txt != NULL)
     {
         exportados = 0;
-        rewind(arch);                                      // cursor al principio
-        leidos = fread(&prod, sizeof(Producto), 1, arch);  // leo el primero
-        while (leidos == 1)                                // mientras haya leído uno
+        rewind(arch);                                     // cursor al principio
+        leidos = fread(&prod, sizeof(Producto), 1, arch); // leo el primero
+        while (leidos == 1)                               // mientras haya leído uno
         {
-            if (prod.activo && prod.stock < stockMinimo )
+            if (prod.activo && prod.stock < stockMinimo)
             {
                 fprintf(txt, "%d;%s;%d\n", prod.codigo,
-                        prod.descripcion, prod.stock);          // 9
-                exportados++;    
-            }                               // ¿vigente?
-            leidos = fread(&prod, sizeof(Producto), 1, arch);  // leo el siguiente
+                        prod.descripcion, prod.stock); // 9
+                exportados++;
+            } // ¿vigente?
+            leidos = fread(&prod, sizeof(Producto), 1, arch); // leo el siguiente
         }
         fclose(txt);
     }
@@ -403,25 +415,24 @@ long buscarPorDescripcion(FILE *arch, const char *descripcionBuscada)
     long encontrado = NO_ENCONTRADO;
     size_t leidos;
 
-    rewind(arch);//vamos al principio del archivo
+    rewind(arch); // vamos al principio del archivo
 
     /*leeamos desde donde esta el struct prod, le decimos que queremos leer el tamaño del struct producto (osea entero), 1 sola vez desde el archivo arch*/
     // y hacemos que sea igual a leidos = 1
-    leidos = fread(&prod, sizeof(Producto),1, arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
 
     while (leidos == 1 && encontrado == NO_ENCONTRADO)
     {
-        if (sonIguales(prod.descripcion,descripcionBuscada) && prod.activo)
+        if (sonIguales(prod.descripcion, descripcionBuscada) && prod.activo)
         {
             encontrado = posicion;
-        } else
+        }
+        else
         {
             posicion++;
-            leidos = fread(&prod, sizeof(Producto),1,arch);
+            leidos = fread(&prod, sizeof(Producto), 1, arch);
         }
-        
     }
-    
 
     return encontrado;
 }
@@ -435,11 +446,12 @@ long buscarPorDescripcion(FILE *arch, const char *descripcionBuscada)
 int generarCodigoUnico(FILE *arch, int minimo, int maximo)
 {
     int codigo = 0;
+    do
+    {
 
-    // eliminar estas tres líneas al implementar la función
-    (void)arch;
-    (void)minimo;
-    (void)maximo;
+        codigo = generarNumAleatorio(minimo, maximo);
+
+    } while (buscarCodigo(arch, codigo, ACTIVO) != NO_ENCONTRADO || buscarCodigo(arch, codigo, DADO_DE_BAJA) != NO_ENCONTRADO);
 
     return codigo;
 }

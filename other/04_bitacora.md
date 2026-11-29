@@ -1,7 +1,7 @@
 # Bitácora y estado
 
 ## ▶ Retomar acá (revisado 25/11/2026 a la noche)
-1. Siguiente: **TODO 5 `generarCodigoUnico`**. Que lo intente él solo antes de pedir la solución. Después seguir el "Plan hasta la mesa".
+1. Los 5 TODO hechos (TODO 5 el 29/11). Siguiente: limpiar comentarios y ensayo oral (la mesa es el lunes 30/11).
 2. Limpiar comentarios: TODO 1, 2 y 3, y los que agregó **fuera** de los TODO (ver Pendientes).
 3. Ensayo oral: todavía no explicó ningún TODO en voz alta, por eso ninguno tiene 🎤. Quedó sin responder con sus palabras: ¿por qué `&prod` al leer y `prod` al escribir? (ya se le explicó con la analogía de la fotocopia).
 
@@ -12,7 +12,7 @@
 | 2 | reactivarProducto | ✔ hecha y probada | Caso de la consigna OK, también el mensaje al repetir |
 | 3 | exportarStockBajo | ✔ hecha y probada | Probado: consigna, exportar dos veces, 103 de baja, error al crear el txt. Falta limpiar comentarios. Se le mostró la función completa después de tres intentos: **reforzarla en el oral** |
 | 4 | buscarPorDescripcion | ✔ hecha y probada (25/11) | Probado: "Pomelo" → pos 3; "pomelo", "Fanta" y Pomelo de baja → no encontrado. Solo el warning esperado del `const`. | Copió bien el recorrido de `buscarCodigo` (dejó nombres del molde y `return encontrado`: válido). Trabó en el `if` (quedó `prod.codigo == && codigo`, `=` por `==`). Pidió la solución al 1er intento y se le mostró: **reforzar en el oral** (sonIguales vs `==`, para qué la bandera en el while). Falta que la pegue, compile y pruebe ("Pomelo" → pos 3). Warning esperable por `const` al llamar a `sonIguales` (avisa, pero compila) |
-| 5 | generarCodigoUnico | ⬜ sin empezar | Pista dada: `do { } while`, buscar vigente y dado de baja |
+| 5 | generarCodigoUnico | ✔ hecha y probada (29/11) | Prueba: códigos 1,2,5 vigentes y 3 de baja, rango 1..5 → 200/200 devolvió 4. Opción 12 OK. Errores en el camino: pedía min/max con printf, copió el prototipo en vez de llamar, llamó a generarCodigoUnico dentro de sí misma (recursión infinita), en la 2b cambió NO_ENCONTRADO en vez de ACTIVO. Falta borrar los comentarios y las 3 líneas `(void)`. **Reforzar en el oral:** por qué do-while, qué devuelve buscarCodigo, por qué `||` |
 
 Leyenda: ⬜ sin empezar · 🟡 en curso · ✔ hecha y probada · 🎤 sabe explicarla
 
@@ -62,4 +62,7 @@ Se le dejaron tres sin responder (TODO 3), para arrancar el ensayo: ¿qué pasa 
 - 23/11/2026: notas movidas de `Programacion 1\_cerebro_final_prog1\` a `FINAL PROG 1 2026 DICIEMBRE\other\`.
 - 23/11/2026 (tarde): include resuelto. Clase 0: archivo como vector de structs + leerRegistro/escribirRegistro + darDeBaja. Siguiente: él escribe TODO 1.
 - 25/11/2026: TODO 1 y 2 ya escritos (v2 y v3 del repo). TODO 3 escrito y probado. Manual de C en Word. Siguiente: TODO 4, en la compu de su casa.
+- 28/11/2026: preguntó cómo abrir con doble clic. Se le explicó `gcc ... -o tarea.exe` dentro de `tp final programacion 1\` (el .exe solo depende de DLLs de Windows; con doble clic usa el productos.dat de esa carpeta; recompilar después de cada cambio). Opcional: `compilar.bat` que crea él. Agregar `*.exe` al `.gitignore`.
 - 25/11/2026 (noche, otra compu): se releyó el proyecto (repo en v4). Compila sin warnings. Prueba automática con los datos de la consigna: op 8, 9 (y repetir), 10 y `stock.txt` dan exactamente lo esperado. Se encontraron comentarios fuera de los TODO (ver Pendientes). Aclaraciones dadas: el `&` con analogía de la fotocopia; con fseek sí se podría escribir solo un campo (se reescribe entero por simple y porque la consigna pide reusar leer/escribirRegistro).
+- 28/11/2026 (2): preguntó `cad[strcspn(cad,"\n")]=0` y `scanf(" %80[^\n]",cad)`. Se comparó con `leerCadena` de utiles.h (fgets + saca el \n + limpia el buffer si sobró texto). Posible pregunta oral: ¿por qué fgets y no scanf %s? (scanf %s corta en el espacio; fgets controla el tamaño).
+- 29/11/2026: TODO 5 terminado y probado. Pidió volver a ver los 5 TODO de forma visual: se hizo `Guía visual - TODO 1 a 5.docx` (esta carpeta, 24 págs.): mapa de llamadas, archivo como cajones, tabla de herramientas (declaración vs. llamada), un capítulo por TODO (ficha, diagrama, código, línea por línea, seguimiento con datos de la consigna, errores que tuvo) y 22 preguntas del oral con respuestas al final (P1–P22). Usar esa numeración en el ensayo.
