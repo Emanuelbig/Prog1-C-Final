@@ -79,7 +79,7 @@ void limpiaPantalla()
 void Color()
 {
 #ifdef _WIN32
-    system("color 9f");
+    system("color 1f");
 #endif
 }
 

@@ -95,6 +95,7 @@ int main(void)
 
     limpiaPantalla();
     utf8();
+    Color();
     srand(time(NULL)); // semilla aleatoria, necesaria para generarCodigoUnico (TODO 5)
 
     arch = abrirArchivo(NOMBRE_ARCHIVO);
@@ -196,8 +197,8 @@ FILE *abrirArchivo(const char *nombreArchivo)
 // Acceso directo: salta 'posicion' registros desde el inicio
 int leerRegistro(FILE *arch, long posicion, Producto *prod)
 {
-    fseek(arch, posicion * (long)sizeof(Producto), SEEK_SET); // saltamos a esa posicion
-    return fread(prod, sizeof(Producto), 1, arch) == 1;       // lee 1 producto
+    fseek(arch, posicion * (long)sizeof(Producto), SEEK_SET); 
+    return fread(prod, sizeof(Producto), 1, arch) == 1;       
 }
 
 // Gemela de leerRegistro: misma posición, pero escribe
@@ -273,12 +274,12 @@ int darDeBaja(FILE *arch, long posicion)
     Producto prod;
     int ok = 0;
 
-    if (leerRegistro(arch, posicion, &prod)) // leo el producto
+    if (leerRegistro(arch, posicion, &prod))
     {
-        prod.activo = DADO_DE_BAJA;                  // cambio un campo en memoria
-        ok = escribirRegistro(arch, posicion, prod); // lo escribo en el mismo lugar
+        prod.activo = DADO_DE_BAJA;                  
+        ok = escribirRegistro(arch, posicion, prod); 
     }
-    return ok; // 1 salio bien, 0 salio mal
+    return ok; 
 }
 
 // Baja física: copia los activos a un temporal, borra el original y renombra.
@@ -330,10 +331,10 @@ long compactarArchivo(const char *nombreArchivo, const char *nombreTemp)
 /*leo el registro completo , le cambio solo el precio y lo vuelvo a escribir en la misma posicion*/
 int modificarPrecio(FILE *arch, long posicion, float nuevoPrecio)
 {
-    Producto prod;      // el struct
-    int modificado = 0; // 1 es ok, si falla queda en 0 y no afecta ada
+    Producto prod;      // variable tipo producto
+    int modificado = 0; // 1 es ok, si falla queda en 0 y no afecta nada
 
-    if (leerRegistro(arch, posicion, &prod)) // leer registro era un fread
+    if (leerRegistro(arch, posicion, &prod)) // leer registro era un fseek + fread
     {
         prod.precio = nuevoPrecio;                           // el cambio es solo en memoria
         modificado = escribirRegistro(arch, posicion, prod); // este hace fseek en la misma posicion y hace fwrite luego
@@ -347,10 +348,10 @@ int modificarPrecio(FILE *arch, long posicion, float nuevoPrecio)
 // Devuelve 1 si pudo reescribir el registro, 0 si no.
 int reactivarProducto(FILE *arch, long posicion)
 {
-    Producto prod; // el struct
+    Producto prod; // variable tipo producto
     int reactivado = 0;
 
-    if (leerRegistro(arch, posicion, &prod)) // leer registro era un fread
+    if (leerRegistro(arch, posicion, &prod)) // leer registro es un fseek + fread
     {
         prod.activo = ACTIVO;                                // el cambio es solo en memoria
         reactivado = escribirRegistro(arch, posicion, prod); // este hace fseek en la misma posicion
@@ -368,7 +369,7 @@ long exportarStockBajo(FILE *arch, const char *nombreTxt, int stockMinimo)
 
     FILE *txt;
     Producto prod;
-    size_t leidos; // por que llamo a esta variable? no es lo mismo escribir size_t y ya
+    size_t leidos;
     long exportados = ERROR_ARCHIVO;
 
     txt = fopen(nombreTxt, "w");
@@ -383,9 +384,9 @@ long exportarStockBajo(FILE *arch, const char *nombreTxt, int stockMinimo)
             if (prod.activo && prod.stock < stockMinimo)
             {
                 fprintf(txt, "%d;%s;%d\n", prod.codigo,
-                        prod.descripcion, prod.stock); // 9
+                        prod.descripcion, prod.stock); 
                 exportados++;
-            } // ¿vigente?
+            } 
             leidos = fread(&prod, sizeof(Producto), 1, arch); // leo el siguiente
         }
         fclose(txt);
@@ -408,8 +409,6 @@ long buscarPorDescripcion(FILE *arch, const char *descripcionBuscada)
 
     rewind(arch); // vamos al principio del archivo
 
-    /*leeamos desde donde esta el struct prod, le decimos que queremos leer el tamaño del struct producto (osea entero), 1 sola vez desde el archivo arch*/
-    // y hacemos que sea igual a leidos = 1
     leidos = fread(&prod, sizeof(Producto), 1, arch);
 
     while (leidos == 1 && encontrado == NO_ENCONTRADO)
