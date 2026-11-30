@@ -414,7 +414,7 @@ long buscarPorDescripcion(FILE *arch, const char *descripcionBuscada)
 
     while (leidos == 1 && encontrado == NO_ENCONTRADO)
     {
-        if (sonIguales(prod.descripcion, descripcionBuscada) && prod.activo)
+        if (sonIguales(prod.descripcion, (char *)descripcionBuscada) && prod.activo)
         {
             encontrado = posicion;
         }
