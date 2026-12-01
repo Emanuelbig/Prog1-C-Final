@@ -293,33 +293,35 @@ long compactarArchivo(const char *nombreArchivo, const char *nombreTemp)
     size_t leidos;
 
     origen = fopen(nombreArchivo, "rb");
-    destino = fopen(nombreTemp, "wb");
-    if (origen != NULL && destino != NULL)
+    if (origen != NULL)
     {
-        conservados = 0;
-        leidos = fread(&prod, sizeof(Producto), 1, origen);
-        while (leidos == 1)
-        {
-            if (prod.activo)
-            {
-                fwrite(&prod, sizeof(Producto), 1, destino);
-                conservados++;
-            }
-            leidos = fread(&prod, sizeof(Producto), 1, origen);
-        }
-        fclose(origen);
-        fclose(destino);
-        // se borra recién cuando el temporal está completo
-        remove(nombreArchivo);
-        rename(nombreTemp, nombreArchivo);
-    }
-    else
-    {
-        if (origen != NULL)
-            fclose(origen);
+        // sabiendo que el original abrió, creo el temporal
+        destino = fopen(nombreTemp, "wb");
         if (destino != NULL)
+        {
+            conservados = 0;
+            leidos = fread(&prod, sizeof(Producto), 1, origen);
+            while (leidos == 1)
+            {
+                if (prod.activo)
+                {
+                    fwrite(&prod, sizeof(Producto), 1, destino);
+                    conservados++;
+                }
+                leidos = fread(&prod, sizeof(Producto), 1, origen);
+            }
+            fclose(origen);
             fclose(destino);
+            // se borra recién cuando el temporal está completo
+            remove(nombreArchivo);
+            rename(nombreTemp, nombreArchivo);
+        }
+        else
+        {
+            fclose(origen);
+        }
     }
+
     return conservados;
 }
 

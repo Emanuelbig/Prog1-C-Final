@@ -1,6 +1,9 @@
 # Bitácora y estado
 
-## ▶ Retomar acá (revisado 25/11/2026 a la noche)
+## ▶ Retomar acá (30/11/2026)
+0. **La mesa es mañana, martes 1/12 a la noche** (hora sin confirmar). El profe dijo cómo va a ser: ver `05_evaluacion_profe.md` (mira el TP, pregunta qué hace una instrucción, capaz pide una función chica). El 30/11 arrancamos el repaso detallado de tarea.c bloque por bloque, de arriba hacia abajo.
+
+## (anterior, 25/11/2026 a la noche)
 1. Los 5 TODO hechos (TODO 5 el 29/11). Siguiente: limpiar comentarios y ensayo oral (la mesa es el lunes 30/11).
 2. Limpiar comentarios: TODO 1, 2 y 3, y los que agregó **fuera** de los TODO (ver Pendientes).
 3. Ensayo oral: todavía no explicó ningún TODO en voz alta, por eso ninguno tiene 🎤. Quedó sin responder con sus palabras: ¿por qué `&prod` al leer y `prod` al escribir? (ya se le explicó con la analogía de la fotocopia).
@@ -66,4 +69,5 @@ Se le dejaron tres sin responder (TODO 3), para arrancar el ensayo: ¿qué pasa 
 - 25/11/2026 (noche, otra compu): se releyó el proyecto (repo en v4). Compila sin warnings. Prueba automática con los datos de la consigna: op 8, 9 (y repetir), 10 y `stock.txt` dan exactamente lo esperado. Se encontraron comentarios fuera de los TODO (ver Pendientes). Aclaraciones dadas: el `&` con analogía de la fotocopia; con fseek sí se podría escribir solo un campo (se reescribe entero por simple y porque la consigna pide reusar leer/escribirRegistro).
 - 28/11/2026 (2): preguntó `cad[strcspn(cad,"\n")]=0` y `scanf(" %80[^\n]",cad)`. Se comparó con `leerCadena` de utiles.h (fgets + saca el \n + limpia el buffer si sobró texto). Posible pregunta oral: ¿por qué fgets y no scanf %s? (scanf %s corta en el espacio; fgets controla el tamaño).
 - 29/11/2026: TODO 5 terminado y probado. Pidió volver a ver los 5 TODO de forma visual: se hizo `Guía visual - TODO 1 a 5.docx` (esta carpeta, 24 págs.): mapa de llamadas, archivo como cajones, tabla de herramientas (declaración vs. llamada), un capítulo por TODO (ficha, diagrama, código, línea por línea, seguimiento con datos de la consigna, errores que tuvo) y 22 preguntas del oral con respuestas al final (P1–P22). Usar esa numeración en el ensayo.
+- 30/11/2026 (2): preguntó para qué sirve el pptx de Texto si "no hay persistencia en texto". Se le aclaró que el TODO 3 sí escribe un .txt (stock.txt es un reporte, no persistencia). Diapos útiles: 4, 5, 7, 9, 19, 21 y 22. Se pueden saltear 10–18 y 20 (fgetc/fputs/fscanf no se usan).
 - 29/11/2026 (2): él editó la guía (pegó leerRegistro/escribirRegistro en TODO 1 y 2 y la versión del TODO 3 con contarRegistros). Se rearmó prolija (37 págs.): tabla «quién llama a quién», capítulo del main/enum/abrirArchivo, sección «Cómo se conecta» en cada TODO con el código real de la opción que lo llama y de cada función que usa, «otra forma» del TODO 3, capítulo de utiles.h. Ahora son 24 preguntas (P4 = por qué `fread(...) == 1`; P15 = TODO 3 de otra forma), así que la numeración P5 en adelante cambió. Su versión editada quedó como «(tu versión anterior).docx».

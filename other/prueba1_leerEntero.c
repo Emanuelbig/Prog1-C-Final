@@ -1,4 +1,5 @@
-#include <stdio.h> // Necesaria para usar printf, fgets, sscanf y stdin
+
+#include "utiles.h"
 
 // Prototipo de la funcion: le avisa al compilador que esta funcion existe
 // mas abajo, antes de que main() intente usarla.
