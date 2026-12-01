@@ -11,10 +11,8 @@
 // Apellido y nombre: Emanuel Morano Solé
 //
 
-
 // es un archivo tipo header en el que guardo librerias y funciones prefabricadas para luego utilizarlas en el progrma.
 #include "../tp final programacion 1/utiles.h"
-
 
 // son constantes, no son variables, esto lo lee el prepocesador, y son datos que quedan fijados, para usar en el programa, no se pueden cambiar.
 #define MAX_DESC 30
@@ -31,7 +29,7 @@
 #define ACTIVO 1
 #define DADO_DE_BAJA 0
 
-// esto es un enum con constantes que estan definidas por una y se va sumando un numero segun el orden, son para usar en el switch case que esta dentro del do while del main 
+// esto es un enum con constantes que estan definidas por una y se va sumando un numero segun el orden, son para usar en el switch case que esta dentro del do while del main
 enum
 {
     OPCION_SALIR = 0,
@@ -55,10 +53,28 @@ enum
     OPCION_EXPORTAR_RANGO,
     OPCION_ALTA_SEGURA,
     OPCION_BUSCAR_SIN_MAYUS,
-    OPCION_ORDENAR
+    OPCION_ORDENAR,
+    OPCION_CONTAR_BAJA,
+    OPCION_SINSTOCK,
+    // E13 a E27 (abanico para el oral)
+    OPCION_STOCK_MENOR,
+    OPCION_STOCK_TOTAL,
+    OPCION_PROMEDIO,
+    OPCION_MAS_BARATO,
+    OPCION_ALTA_CONSECUTIVA,
+    OPCION_EXISTE_DESC,
+    OPCION_BUSCAR_PARCIAL,
+    OPCION_PRECIO_MENOR,
+    OPCION_DESCUENTO,
+    OPCION_MODIFICAR_STOCK,
+    OPCION_REPONER,
+    OPCION_BAJA_SIN_STOCK,
+    OPCION_EXPORTAR_VIGENTES,
+    OPCION_EXPORTAR_BAJAS,
+    OPCION_BACKUP
 };
 
-//es el registro de los productos, la plantilla/ficha de producto
+// es el registro de los productos, la plantilla/ficha de producto
 typedef struct
 {
     int codigo;
@@ -86,43 +102,88 @@ long buscarPorDescripcion(FILE *arch, const char *descripcionBuscada);      // T
 int generarCodigoUnico(FILE *arch, int minimo, int maximo);                 // TODO 5
 
 // ejercicios prototipo
-//E1
+// E1
 long contarVigentes(FILE *arch);
 void opcionContar(FILE *arch);
 
-//E3
+// E3
 float valorInventario(FILE *arch);
 void opcionValorInventario(FILE *arch);
 
-//E4
+// E4
 long posicionMasCaro(FILE *arch);
 void mostrarOpcionMasCaro(FILE *arch);
 
-//E5
+// E5
 int modificarDescripcion(FILE *arch, long posicion, const char *nuevaDescripcion);
 void opcionDescripcionNueva(FILE *arch);
 
-//E6
+// E6
 long aumentarPrecio(FILE *arch, float porcentaje);
-void opcionAumentarPrecio(FILE *arch); 
+void opcionAumentarPrecio(FILE *arch);
 
-//E7
+// E7
 long exportarRangoPrecio(FILE *arch, const char *nombreTxt, float minimo, float maximo);
 void opcionExportarRango(FILE *arch);
 
-//E8
+// E8
 int generarCodigoSeguro(FILE *arch, int minimo, int maximo);
 void opcionAltaSegura(FILE *arch);
 
-//E9
+// E9
 int sonIgualesSinMayusculas(const char *texto1, const char *texto2);
 long buscarDescripcionSinMayusculas(FILE *arch, const char *descripcionBuscada);
 void opcionBuscarSinMayusculas(FILE *arch);
 
-//E10
+// E10
 long ordenarPorCodigo(FILE *arch);
 void opcionOrdenar(FILE *arch);
 
+// E11
+long contarDadosDeBaja(FILE *arch);
+void opcionContarDeBaja(FILE *arch);
+
+// E12
+long buscarSinStock(FILE *arch);
+void opcionBuscarSinStock(FILE *arch);
+
+// E13 a E27 (abanico para el oral, escritas por Claude el 1/12)
+// Molde A: recorrer todo
+long contarStockMenorA(FILE *arch, int limite);         // E13
+void opcionContarStockMenorA(FILE *arch);
+long stockTotal(FILE *arch);                            // E14
+void opcionStockTotal(FILE *arch);
+float precioPromedio(FILE *arch);                       // E15
+void opcionPrecioPromedio(FILE *arch);
+long posicionMasBarato(FILE *arch);                     // E16
+void opcionMasBarato(FILE *arch);
+int codigoSiguiente(FILE *arch);                        // E17
+void opcionAltaConsecutiva(FILE *arch);
+// Molde B: buscar el primero
+int existeDescripcion(FILE *arch, const char *descripcion); // E18
+void opcionExisteDescripcion(FILE *arch);
+long buscarDescripcionParcial(FILE *arch, const char *pedazo); // E19
+void opcionBuscarParcial(FILE *arch);
+long buscarPrecioMenorA(FILE *arch, float precioMaximo); // E20
+void opcionBuscarPrecioMenorA(FILE *arch);
+// Molde C: modificar uno
+int aplicarDescuento(FILE *arch, long posicion, float porcentaje); // E21
+void opcionDescuento(FILE *arch);
+int modificarStock(FILE *arch, long posicion, int nuevoStock); // E22
+void opcionModificarStock(FILE *arch);
+// Molde C': modificar todos los que cumplen
+long reponerStock(FILE *arch, int limite, int cantidad); // E23
+void opcionReponerStock(FILE *arch);
+long darDeBajaSinStock(FILE *arch);                     // E24
+void opcionBajaSinStock(FILE *arch);
+// Molde D: exportar a texto
+long exportarVigentes(FILE *arch, const char *nombreTxt); // E25
+void opcionExportarVigentes(FILE *arch);
+long exportarDadosDeBaja(FILE *arch, const char *nombreTxt); // E26
+void opcionExportarBajas(FILE *arch);
+// Binario a binario
+long hacerBackup(FILE *arch, const char *nombreBackup); // E27
+void opcionBackup(FILE *arch);
 // Prototipos de pantalla
 int menu(void);
 Producto ingresarProducto(int codigo);
@@ -229,7 +290,7 @@ int main(void)
             break;
         case OPCION_AUMENTAR_PRECIO:
             opcionAumentarPrecio(arch);
-            break;            
+            break;
         case OPCION_EXPORTAR_RANGO:
             opcionExportarRango(arch);
             break;
@@ -241,6 +302,57 @@ int main(void)
             break;
         case OPCION_ORDENAR:
             opcionOrdenar(arch);
+            break;
+        case OPCION_CONTAR_BAJA:
+            opcionContarDeBaja(arch);
+            break;
+        case OPCION_SINSTOCK:
+            opcionBuscarSinStock(arch);
+            break;
+        case OPCION_STOCK_MENOR:
+            opcionContarStockMenorA(arch);
+            break;
+        case OPCION_STOCK_TOTAL:
+            opcionStockTotal(arch);
+            break;
+        case OPCION_PROMEDIO:
+            opcionPrecioPromedio(arch);
+            break;
+        case OPCION_MAS_BARATO:
+            opcionMasBarato(arch);
+            break;
+        case OPCION_ALTA_CONSECUTIVA:
+            opcionAltaConsecutiva(arch);
+            break;
+        case OPCION_EXISTE_DESC:
+            opcionExisteDescripcion(arch);
+            break;
+        case OPCION_BUSCAR_PARCIAL:
+            opcionBuscarParcial(arch);
+            break;
+        case OPCION_PRECIO_MENOR:
+            opcionBuscarPrecioMenorA(arch);
+            break;
+        case OPCION_DESCUENTO:
+            opcionDescuento(arch);
+            break;
+        case OPCION_MODIFICAR_STOCK:
+            opcionModificarStock(arch);
+            break;
+        case OPCION_REPONER:
+            opcionReponerStock(arch);
+            break;
+        case OPCION_BAJA_SIN_STOCK:
+            opcionBajaSinStock(arch);
+            break;
+        case OPCION_EXPORTAR_VIGENTES:
+            opcionExportarVigentes(arch);
+            break;
+        case OPCION_EXPORTAR_BAJAS:
+            opcionExportarBajas(arch);
+            break;
+        case OPCION_BACKUP:
+            opcionBackup(arch);
             break;
         case OPCION_SALIR:
             printf("\nFin del programa.\n");
@@ -277,8 +389,8 @@ FILE *abrirArchivo(const char *nombreArchivo)
 // Acceso directo: salta 'posicion' registros desde el inicio
 int leerRegistro(FILE *arch, long posicion, Producto *prod)
 {
-    fseek(arch, posicion * (long)sizeof(Producto), SEEK_SET); 
-    return fread(prod, sizeof(Producto), 1, arch) == 1;       
+    fseek(arch, posicion * (long)sizeof(Producto), SEEK_SET);
+    return fread(prod, sizeof(Producto), 1, arch) == 1;
 }
 
 // Gemela de leerRegistro: misma posición, pero escribe
@@ -356,10 +468,10 @@ int darDeBaja(FILE *arch, long posicion)
 
     if (leerRegistro(arch, posicion, &prod))
     {
-        prod.activo = DADO_DE_BAJA;                  
-        ok = escribirRegistro(arch, posicion, prod); 
+        prod.activo = DADO_DE_BAJA;
+        ok = escribirRegistro(arch, posicion, prod);
     }
-    return ok; 
+    return ok;
 }
 
 // Baja física: copia los activos a un temporal, borra el original y renombra.
@@ -466,9 +578,9 @@ long exportarStockBajo(FILE *arch, const char *nombreTxt, int stockMinimo)
             if (prod.activo && prod.stock < stockMinimo)
             {
                 fprintf(txt, "%d;%s;%d\n", prod.codigo,
-                        prod.descripcion, prod.stock); 
+                        prod.descripcion, prod.stock);
                 exportados++;
-            } 
+            }
             leidos = fread(&prod, sizeof(Producto), 1, arch); // leo el siguiente
         }
         fclose(txt);
@@ -557,10 +669,28 @@ int menu(void)
     printf("  %2d. Alta automática segura (rango a elegir)\n", OPCION_ALTA_SEGURA);
     printf("  %2d. Buscar por descripción (sin mayúsculas)\n", OPCION_BUSCAR_SIN_MAYUS);
     printf("  %2d. Ordenar el archivo por código\n", OPCION_ORDENAR);
+    printf("  %2d. Contar productos dado de baja\n", OPCION_CONTAR_BAJA);
+    printf("  %2d. Buscar producto sin stock\n", OPCION_SINSTOCK);
+    linea(ANCHO_LINEA, '-');
+    printf("  %2d. Contar productos con stock menor a...\n", OPCION_STOCK_MENOR);
+    printf("  %2d. Stock total (unidades)\n", OPCION_STOCK_TOTAL);
+    printf("  %2d. Precio promedio\n", OPCION_PROMEDIO);
+    printf("  %2d. Producto más barato\n", OPCION_MAS_BARATO);
+    printf("  %2d. Alta con código consecutivo\n", OPCION_ALTA_CONSECUTIVA);
+    printf("  %2d. ¿Existe una descripción?\n", OPCION_EXISTE_DESC);
+    printf("  %2d. Buscar por parte de la descripción\n", OPCION_BUSCAR_PARCIAL);
+    printf("  %2d. Buscar el primero con precio menor a...\n", OPCION_PRECIO_MENOR);
+    printf("  %2d. Aplicar descuento a un producto\n", OPCION_DESCUENTO);
+    printf("  %2d. Modificar stock (valor nuevo)\n", OPCION_MODIFICAR_STOCK);
+    printf("  %2d. Reponer stock a los de stock bajo\n", OPCION_REPONER);
+    printf("  %2d. Dar de baja a los que no tienen stock\n", OPCION_BAJA_SIN_STOCK);
+    printf("  %2d. Exportar vigentes a vigentes.txt\n", OPCION_EXPORTAR_VIGENTES);
+    printf("  %2d. Exportar dados de baja a bajas.txt\n", OPCION_EXPORTAR_BAJAS);
+    printf("  %2d. Backup de vigentes a backup.dat\n", OPCION_BACKUP);
     printf("  %2d. Salir\n", OPCION_SALIR);
     linea(ANCHO_LINEA, '=');
 
-    return pedirEnteroRango("Opción: ", OPCION_SALIR, OPCION_ORDENAR);
+    return pedirEnteroRango("Opción: ", OPCION_SALIR, OPCION_BACKUP);
 }
 
 // Arma el struct con datos del teclado (no toca el archivo)
@@ -727,15 +857,15 @@ void opcionPrecio(FILE *arch)
     printf("\n\tMODIFICAR PRECIO\n");
     linea(ANCHO_LINEA, '-');
 
-    //pedimos el cod y lo buscamos
+    // pedimos el cod y lo buscamos
     posicion = buscarPorCodigo(arch, leerEntero("Código: "));
 
-    //preguntamos si existe
+    // preguntamos si existe
     if (posicion == NO_ENCONTRADO)
         printf("No existe un producto vigente con ese código.\n");
     else if (leerRegistro(arch, posicion, &prod))
     {
-        //mostramos el actual y pedimos denuevo
+        // mostramos el actual y pedimos denuevo
         printf("%s - precio actual: $%.2f\n", prod.descripcion, prod.precio);
         leerFlotante("Nuevo precio: ", &nuevoPrecio);
         while (nuevoPrecio <= 0)
@@ -821,24 +951,24 @@ void opcionAltaAutomatica(FILE *arch)
         printf("No se pudo guardar el producto.\n");
 }
 
-//Funciones nuevas de practica
+// Funciones nuevas de practica
 
-//E1
-long contarVigentes(FILE *arch){
+// E1
+long contarVigentes(FILE *arch)
+{
     Producto prod;
-    long cantidad =0;
+    long cantidad = 0;
     size_t leidos;
- 
+
     rewind(arch);
-    leidos = fread(&prod,sizeof(Producto),1,arch);
-    while (leidos ==1)
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1)
     {
         if (prod.activo)
         {
-            cantidad ++;
+            cantidad++;
         }
-        leidos = fread(&prod,sizeof(Producto),1,arch);
-        
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
     }
     return cantidad;
 }
@@ -851,58 +981,63 @@ void opcionContar(FILE *arch)
     linea(ANCHO_LINEA, '-');
     cantidad = contarVigentes(arch);
 
-    if (cantidad == 0){
+    if (cantidad == 0)
+    {
         printf("No hay nada que contar en este archivo\n");
-    } else {
-        printf("Hay %ld productos vigentes\n",cantidad);
+    }
+    else
+    {
+        printf("Hay %ld productos vigentes\n", cantidad);
     }
 }
 
-//E3
-float valorInventario(FILE *arch){
+// E3
+float valorInventario(FILE *arch)
+{
     Producto prod;
     float precioCompleto = 0;
     float precioporStock = 0;
     size_t leidos;
- 
+
     rewind(arch);
-    leidos = fread(&prod,sizeof(Producto),1,arch);
-    while (leidos ==1)
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1)
     {
         if (prod.activo)
         {
             precioporStock = prod.precio * prod.stock;
             precioCompleto += precioporStock;
         }
-        leidos = fread(&prod,sizeof(Producto),1,arch);
-        
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
     }
     return precioCompleto;
 }
 
-void opcionValorInventario(FILE *arch){
+void opcionValorInventario(FILE *arch)
+{
     float precioCompleto;
     printf("\n\tVALOR TOTAL DEL STOCK\n");
     linea(ANCHO_LINEA, '-');
     precioCompleto = valorInventario(arch);
 
-    if (precioCompleto ==0)
+    if (precioCompleto == 0)
     {
         printf("\nNo tenes ningun stock en el inventario\n");
-    }else
-    {
-        printf("\nEl valor de tu stock es de $%.2f\n",precioCompleto);
     }
-    
+    else
+    {
+        printf("\nEl valor de tu stock es de $%.2f\n", precioCompleto);
+    }
 }
 
-//E4 
-long opcionMasCaro(FILE *arch){
+// E4
+long opcionMasCaro(FILE *arch)
+{
     Producto prod;
     long posicion = 0;
-    long posMasCaro= NO_ENCONTRADO;
+    long posMasCaro = NO_ENCONTRADO;
     size_t leidos;
-    float precioMasCaro =0;
+    float precioMasCaro = 0;
 
     rewind(arch); // vamos al principio del archivo
 
@@ -910,143 +1045,142 @@ long opcionMasCaro(FILE *arch){
 
     while (leidos == 1)
     {
-        if (prod.activo && (posMasCaro== NO_ENCONTRADO || prod.precio > precioMasCaro) )
+        if (prod.activo && (posMasCaro == NO_ENCONTRADO || prod.precio > precioMasCaro))
         {
             precioMasCaro = prod.precio;
             posMasCaro = posicion;
-
         }
-        
-            posicion++;
-            leidos = fread(&prod, sizeof(Producto), 1, arch);
-        
+
+        posicion++;
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
     }
 
     return posMasCaro;
 }
 
-void mostrarOpcionMasCaro(FILE *arch){
+void mostrarOpcionMasCaro(FILE *arch)
+{
     Producto prod;
     long posMasCaro;
 
     printf("\n\t Producto mas caro del inventario");
     linea(ANCHO_LINEA, '-');
     posMasCaro = opcionMasCaro(arch);
-    
 
     if (posMasCaro == NO_ENCONTRADO)
     {
         printf("\nNo tenes ningun producto en el inventario\n");
-    }else if (leerRegistro(arch,posMasCaro,&prod))
+    }
+    else if (leerRegistro(arch, posMasCaro, &prod))
     {
         encabezadoListado();
-        mostrarProducto(prod,posMasCaro);
+        mostrarProducto(prod, posMasCaro);
     }
-
 }
 
-//E5
+// E5
 
-int modificarDescripcion(FILE *arch, long posicion, const char *nuevaDescripcion){
+int modificarDescripcion(FILE *arch, long posicion, const char *nuevaDescripcion)
+{
     Producto prod;      // variable tipo producto
     int modificado = 0; // 1 es ok, si falla queda en 0 y no afecta nada
 
     if (leerRegistro(arch, posicion, &prod)) // leer registro era un fseek + fread
     {
-        strcpy(prod.descripcion,nuevaDescripcion);
+        strcpy(prod.descripcion, nuevaDescripcion);
         modificado = escribirRegistro(arch, posicion, prod); // este hace fseek en la misma posicion y hace fwrite luego
     }
 
     return modificado;
 }
 
-void opcionDescripcionNueva(FILE *arch){
-    Producto prod;                                  
-    long posicion;                                  
-    char nuevaDescripcion[MAX_DESC];                             
+void opcionDescripcionNueva(FILE *arch)
+{
+    Producto prod;
+    long posicion;
+    char nuevaDescripcion[MAX_DESC];
 
-    printf("\n\tMODIFICAR DESCRIPCION\n");               
-    linea(ANCHO_LINEA, '-');                        
-    posicion = buscarPorCodigo(arch, leerEntero("Código: "));      
+    printf("\n\tMODIFICAR DESCRIPCION\n");
+    linea(ANCHO_LINEA, '-');
+    posicion = buscarPorCodigo(arch, leerEntero("Código: "));
 
-    if (posicion == NO_ENCONTRADO)                  
-        printf("No existe un producto vigente con ese código.\n"); 
-    else if (leerRegistro(arch, posicion, &prod))  
+    if (posicion == NO_ENCONTRADO)
+        printf("No existe un producto vigente con ese código.\n");
+    else if (leerRegistro(arch, posicion, &prod))
     {
         printf("Descripcion Actual: %s\n", prod.descripcion);
-                    
 
-        leerCadena(nuevaDescripcion,MAX_DESC,"Nueva descripcion: ");
+        leerCadena(nuevaDescripcion, MAX_DESC, "Nueva descripcion: ");
 
         if (modificarDescripcion(arch, posicion, nuevaDescripcion))
             printf("Descripcion Actualizada   (%s -> %s)\n", prod.descripcion, nuevaDescripcion);
         else
-            printf("No se pudo modificar la descripcion.\n"); 
+            printf("No se pudo modificar la descripcion.\n");
     }
 }
 
-//E6
+// E6
 
-long aumentarPrecio(FILE *arch, float porcentaje){
-    Producto prod;      // variable tipo producto
+long aumentarPrecio(FILE *arch, float porcentaje)
+{
+    Producto prod; // variable tipo producto
     long cantidad = contarRegistros(arch);
 
-    long modificados=0;
-    long pos ;
+    long modificados = 0;
+    long pos;
 
     for (pos = 0; pos < cantidad; pos++)
     {
-        if (leerRegistro(arch,pos,&prod) && prod.activo)
+        if (leerRegistro(arch, pos, &prod) && prod.activo)
         {
-            prod.precio = prod.precio * (1+ porcentaje /100);
+            prod.precio = prod.precio * (1 + porcentaje / 100);
             if (escribirRegistro(arch, pos, prod))
             {
-                modificados ++;
+                modificados++;
             }
-            
         }
     }
     return modificados;
 }
 
-void opcionAumentarPrecio(FILE *arch){
+void opcionAumentarPrecio(FILE *arch)
+{
     float porcentaje;
     long modificados;
 
     printf("\nAUMENTAR PRECIOS\n");
     linea(ANCHO_LINEA, '-');
 
-    leerFlotante("Porcentaje de aumento:",&porcentaje);
+    leerFlotante("Porcentaje de aumento:", &porcentaje);
 
-    while (porcentaje <=0)
+    while (porcentaje <= 0)
     {
         printf("El porcentaje tiene que ser mayor a 0");
-        leerFlotante("Porcentaje de aumento:",&porcentaje);
+        leerFlotante("Porcentaje de aumento:", &porcentaje);
     }
 
-    modificados = aumentarPrecio(arch,porcentaje);
-    printf("Se actualizaron %ld precios",modificados);
-
+    modificados = aumentarPrecio(arch, porcentaje);
+    printf("Se actualizaron %ld precios", modificados);
 }
 
-//E7
-// Molde: TODO 3 (exportarStockBajo). Cambian la condición del if, el formato
-// de la línea y se agrega una línea de títulos antes de recorrer.
+// E7
+//  Molde: TODO 3 (exportarStockBajo). Cambian la condición del if, el formato
+//  de la línea y se agrega una línea de títulos antes de recorrer.
 long exportarRangoPrecio(FILE *arch, const char *nombreTxt, float minimo, float maximo)
 {
     FILE *txt;
     Producto prod;
     size_t leidos;
-    long exportados = ERROR_ARCHIVO;   // si no se puede crear el txt, queda así
+    long exportados = ERROR_ARCHIVO; // si no se puede crear el txt, queda así
 
-    txt = fopen(nombreTxt, "w");       // "w": lo crea (o lo vacía si ya existía), en modo texto
+    txt = fopen(nombreTxt, "w"); // "w": lo crea (o lo vacía si ya existía), en modo texto
     if (txt != NULL)
     {
         exportados = 0;
-        fprintf(txt, "codigo;descripcion;precio\n");   // títulos: UNA sola vez, antes del while
+        fprintf(txt, "codigo;descripcion;precio\n"); // títulos: UNA sola vez, antes del while
 
-        rewind(arch);                                       // recorro desde el principio
-        leidos = fread(&prod, sizeof(Producto), 1, arch);   // lectura adelantada
+        rewind(arch);                                     // recorro desde el principio
+        leidos = fread(&prod, sizeof(Producto), 1, arch); // lectura adelantada
         while (leidos == 1)
         {
             // vigente Y dentro del rango (los dos extremos incluidos)
@@ -1055,9 +1189,9 @@ long exportarRangoPrecio(FILE *arch, const char *nombreTxt, float minimo, float 
                 fprintf(txt, "%d;%s;%.2f\n", prod.codigo, prod.descripcion, prod.precio);
                 exportados++;
             }
-            leidos = fread(&prod, sizeof(Producto), 1, arch);   // siempre: paso al siguiente
+            leidos = fread(&prod, sizeof(Producto), 1, arch); // siempre: paso al siguiente
         }
-        fclose(txt);   // cierro el txt (el binario sigue abierto: es el del main)
+        fclose(txt); // cierro el txt (el binario sigue abierto: es el del main)
     }
     return exportados;
 }
@@ -1071,7 +1205,7 @@ void opcionExportarRango(FILE *arch)
     linea(ANCHO_LINEA, '-');
     leerFlotante("Precio mínimo: ", &minimo);
     leerFlotante("Precio máximo: ", &maximo);
-    while (maximo < minimo)   // el rango tiene que tener sentido
+    while (maximo < minimo) // el rango tiene que tener sentido
     {
         printf("El máximo no puede ser menor que el mínimo.\n");
         leerFlotante("Precio máximo: ", &maximo);
@@ -1084,16 +1218,16 @@ void opcionExportarRango(FILE *arch)
         printf("Se exportaron %ld productos a precios.txt\n", exportados);
 }
 
-//E8
-// Mejora del TODO 5: si todos los códigos del rango ya existen, el TODO 5 se
-// queda en un bucle infinito. Acá se corta después de MAX_INTENTOS intentos.
+// E8
+//  Mejora del TODO 5: si todos los códigos del rango ya existen, el TODO 5 se
+//  queda en un bucle infinito. Acá se corta después de MAX_INTENTOS intentos.
 #define MAX_INTENTOS 1000
 
 int generarCodigoSeguro(FILE *arch, int minimo, int maximo)
 {
     int codigo;
     int intentos = 0;
-    int existe;   // 1 si el código ya está en el archivo (vigente o de baja)
+    int existe; // 1 si el código ya está en el archivo (vigente o de baja)
 
     do
     {
@@ -1101,10 +1235,10 @@ int generarCodigoSeguro(FILE *arch, int minimo, int maximo)
         intentos++;
         existe = buscarCodigo(arch, codigo, ACTIVO) != NO_ENCONTRADO ||
                  buscarCodigo(arch, codigo, DADO_DE_BAJA) != NO_ENCONTRADO;
-    } while (existe && intentos < MAX_INTENTOS);   // repito si existe Y me quedan intentos
+    } while (existe && intentos < MAX_INTENTOS); // repito si existe Y me quedan intentos
 
-    if (existe)                   // salí porque se acabaron los intentos
-        codigo = NO_ENCONTRADO;   // aviso que no encontré uno libre
+    if (existe)                 // salí porque se acabaron los intentos
+        codigo = NO_ENCONTRADO; // aviso que no encontré uno libre
     return codigo;
 }
 
@@ -1116,7 +1250,7 @@ void opcionAltaSegura(FILE *arch)
     printf("\n\tALTA AUTOMÁTICA SEGURA\n");
     linea(ANCHO_LINEA, '-');
     minimo = pedirEnteroRango("Código mínimo: ", COD_MIN, COD_MAX);
-    maximo = pedirEnteroRango("Código máximo: ", minimo, COD_MAX);   // nunca menor que el mínimo
+    maximo = pedirEnteroRango("Código máximo: ", minimo, COD_MAX); // nunca menor que el mínimo
 
     codigo = generarCodigoSeguro(arch, minimo, maximo);
     if (codigo == NO_ENCONTRADO)
@@ -1124,7 +1258,7 @@ void opcionAltaSegura(FILE *arch)
     else
     {
         printf("Código asignado: %d\n", codigo);
-        prod = ingresarProducto(codigo);   // igual que opcionAltaAutomatica
+        prod = ingresarProducto(codigo); // igual que opcionAltaAutomatica
         if (guardarAlFinal(arch, prod))
             printf("Producto guardado.\n");
         else
@@ -1132,9 +1266,9 @@ void opcionAltaSegura(FILE *arch)
     }
 }
 
-//E9
-// Compara dos textos letra por letra, pasando cada letra a minúscula con tolower
-// (de ctype.h, que llega por utiles.h). Devuelve 1 si son iguales, 0 si no.
+// E9
+//  Compara dos textos letra por letra, pasando cada letra a minúscula con tolower
+//  (de ctype.h, que llega por utiles.h). Devuelve 1 si son iguales, 0 si no.
 int sonIgualesSinMayusculas(const char *texto1, const char *texto2)
 {
     int i = 0;
@@ -1159,7 +1293,7 @@ long buscarDescripcionSinMayusculas(FILE *arch, const char *descripcionBuscada)
 
     rewind(arch);
     leidos = fread(&prod, sizeof(Producto), 1, arch);
-    while (leidos == 1 && encontrado == NO_ENCONTRADO)   // molde BUSCAR: corto al encontrarlo
+    while (leidos == 1 && encontrado == NO_ENCONTRADO) // molde BUSCAR: corto al encontrarlo
     {
         if (prod.activo && sonIgualesSinMayusculas(prod.descripcion, descripcionBuscada))
             encontrado = posicion;
@@ -1192,10 +1326,10 @@ void opcionBuscarSinMayusculas(FILE *arch)
     }
 }
 
-//E10
-// Ordena TODO el archivo por código con el método de burbujeo, usando el archivo
-// como si fuera un vector: leerRegistro(j) es como v[j] y escribirRegistro lo pisa.
-// Ojo: después de ordenar, los productos cambian de posición.
+// E10
+//  Ordena TODO el archivo por código con el método de burbujeo, usando el archivo
+//  como si fuera un vector: leerRegistro(j) es como v[j] y escribirRegistro lo pisa.
+//  Ojo: después de ordenar, los productos cambian de posición.
 long ordenarPorCodigo(FILE *arch)
 {
     Producto actual, siguiente;
@@ -1203,15 +1337,15 @@ long ordenarPorCodigo(FILE *arch)
     long i, j;
     long intercambios = 0;
 
-    for (i = 0; i < cantidad - 1; i++)                  // cada pasada deja el mayor al final
+    for (i = 0; i < cantidad - 1; i++) // cada pasada deja el mayor al final
     {
-        for (j = 0; j < cantidad - 1 - i; j++)          // comparo cada par de vecinos
+        for (j = 0; j < cantidad - 1 - i; j++) // comparo cada par de vecinos
         {
             if (leerRegistro(arch, j, &actual) &&
                 leerRegistro(arch, j + 1, &siguiente) &&
-                actual.codigo > siguiente.codigo)        // están al revés
+                actual.codigo > siguiente.codigo) // están al revés
             {
-                escribirRegistro(arch, j, siguiente);   // los cruzo
+                escribirRegistro(arch, j, siguiente); // los cruzo
                 escribirRegistro(arch, j + 1, actual);
                 intercambios++;
             }
@@ -1228,5 +1362,745 @@ void opcionOrdenar(FILE *arch)
     linea(ANCHO_LINEA, '-');
     intercambios = ordenarPorCodigo(arch);
     printf("Archivo ordenado (%ld intercambios).\n", intercambios);
-    listarProductos(arch);   // muestro cómo quedó
+    listarProductos(arch); // muestro cómo quedó
+}
+
+// E11
+
+long contarDadosDeBaja(FILE *arch)
+{
+    Producto prod;
+    size_t leidos;
+    long dadosDeBaja = 0;
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1) // mientras haya leído uno
+    {
+        if (prod.activo == DADO_DE_BAJA)
+        {
+            dadosDeBaja++;
+        }
+        leidos = fread(&prod, sizeof(Producto), 1, arch); // leo el siguiente
+    }
+    return dadosDeBaja;
+}
+
+void opcionContarDeBaja(FILE *arch)
+{
+    long dadosDeBaja;
+    printf("\n\tCONTAR DADOS DE BAJA\n");
+    linea(ANCHO_LINEA, '-');
+    dadosDeBaja = contarDadosDeBaja(arch);
+
+    if (dadosDeBaja == NO_ENCONTRADO)
+    {
+        printf("No hay productos dado de baja.\n");
+    }
+    else
+    {
+        printf("Los productos dado de baja son %ld.\n", dadosDeBaja);
+    }
+}
+
+// E12
+
+long buscarSinStock(FILE *arch)
+{
+    Producto prod;
+    long posicion = 0;
+    long sinStock = NO_ENCONTRADO;
+    size_t leidos;
+
+    rewind(arch); // vamos al principio del archivo
+
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+
+    while (leidos == 1 && sinStock == NO_ENCONTRADO)
+    {
+        if (prod.stock == 0 && prod.activo)
+        {
+            sinStock = posicion;
+        }
+        else
+        {
+            posicion++;
+            leidos = fread(&prod, sizeof(Producto), 1, arch);
+        }
+    }
+
+    return sinStock;
+}
+
+void opcionBuscarSinStock(FILE *arch)
+{
+    Producto prod;
+    long sinStock;
+
+    printf("\n\tBUSCAR PRODUCTO SIN STOCK\n");
+    linea(ANCHO_LINEA, '-');
+    sinStock = buscarSinStock(arch);
+
+    if (sinStock == NO_ENCONTRADO)
+        printf("No existe un producto sin stock en el inventario.\n");
+    else if (leerRegistro(arch, sinStock, &prod))
+    {
+        encabezadoListado();
+        mostrarProducto(prod, sinStock);
+    }
+}
+
+// *********************************************************************************
+//            E13 a E27: ABANICO DE FUNCIONES POSIBLES PARA EL ORAL
+// Escritas por Claude el 1/12. Cada una dice de qué molde sale y qué cambia
+// respecto de la función base. "Consigna" = resultado con los datos de la consigna
+// (101 Coca Cola 500 $1200 st40, 102 Agua tonica $720 st15, 103 Sprite $650 st8,
+//  104 Pomelo $580 st5).
+// Regla de siempre: la función de lógica NO imprime, devuelve. La opción imprime.
+// *********************************************************************************
+
+// =============================== MOLDE A: RECORRER TODO ===============================
+// rewind + lectura adelantada + while (leidos == 1), SIN bandera, fread AFUERA del if.
+
+// E13
+// Molde A (contarVigentes / contarDadosDeBaja) con un parámetro.
+// Cambia: la condición del if (vigente Y stock menor al límite).
+// Consigna: límite 10 -> 2 (Sprite y Pomelo)
+long contarStockMenorA(FILE *arch, int limite)
+{
+    Producto prod;
+    size_t leidos;
+    long cantidad = 0; // contador: arranca en 0 (acá no hay fopen que pueda fallar)
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch); // lectura adelantada
+    while (leidos == 1)
+    {
+        if (prod.activo && prod.stock < limite)
+            cantidad++;
+        leidos = fread(&prod, sizeof(Producto), 1, arch); // siempre, afuera del if
+    }
+    return cantidad;
+}
+
+void opcionContarStockMenorA(FILE *arch)
+{
+    int limite;
+    long cantidad;
+
+    printf("\n\tCONTAR STOCK MENOR A UN LÍMITE\n");
+    linea(ANCHO_LINEA, '-');
+    limite = pedirEnteroRango("Límite de stock: ", 0, STOCK_MAX);
+    cantidad = contarStockMenorA(arch, limite);
+
+    if (cantidad == 0) // un contador "no encontró ninguno" es 0, no NO_ENCONTRADO
+        printf("No hay productos vigentes con stock menor a %d.\n", limite);
+    else
+        printf("Hay %ld productos vigentes con stock menor a %d.\n", cantidad, limite);
+}
+
+// E14
+// Molde A con acumulador (como valorInventario, E3).
+// Cambia: se suma prod.stock en vez de precio * stock.
+// Consigna: 40 + 15 + 8 + 5 = 68
+long stockTotal(FILE *arch)
+{
+    Producto prod;
+    size_t leidos;
+    long total = 0; // acumulador: arranca en 0
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1)
+    {
+        if (prod.activo)
+            total += prod.stock; // total = total + prod.stock
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
+    }
+    return total;
+}
+
+void opcionStockTotal(FILE *arch)
+{
+    printf("\n\tSTOCK TOTAL\n");
+    linea(ANCHO_LINEA, '-');
+    printf("Stock total de los productos vigentes: %ld unidades.\n", stockTotal(arch));
+}
+
+// E15
+// Molde A con acumulador Y contador a la vez (E3 + E1).
+// Trampa: si no hay vigentes, cantidad = 0 y no se puede dividir por 0
+// -> en ese caso devuelvo NO_ENCONTRADO (-1), que nunca puede ser un promedio de precios.
+// Consigna: (1200 + 720 + 650 + 580) / 4 = 787.50
+float precioPromedio(FILE *arch)
+{
+    Producto prod;
+    size_t leidos;
+    float suma = 0;
+    long cantidad = 0;
+    float promedio = NO_ENCONTRADO; // si no hay vigentes, queda en -1
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1)
+    {
+        if (prod.activo)
+        {
+            suma += prod.precio;
+            cantidad++;
+        }
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
+    }
+
+    if (cantidad > 0)
+        promedio = suma / cantidad; // suma es float -> la división da con decimales
+
+    return promedio;
+}
+
+void opcionPrecioPromedio(FILE *arch)
+{
+    float promedio;
+
+    printf("\n\tPRECIO PROMEDIO\n");
+    linea(ANCHO_LINEA, '-');
+    promedio = precioPromedio(arch);
+
+    if (promedio == NO_ENCONTRADO)
+        printf("No hay productos vigentes.\n");
+    else
+        printf("Precio promedio de los vigentes: $%.2f\n", promedio);
+}
+
+// E16
+// Molde A de máximo/mínimo (posicionMasCaro, E4). Cambia: > por <.
+// El primer vigente se toma siempre (posMasBarato todavía es NO_ENCONTRADO);
+// así no hace falta inventar un "precio muy grande" para arrancar.
+// Consigna: 3 (Pomelo, $580)
+long posicionMasBarato(FILE *arch)
+{
+    Producto prod;
+    size_t leidos;
+    long posicion = 0;
+    long posMasBarato = NO_ENCONTRADO;
+    float precioMasBarato = 0;
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1)
+    {
+        if (prod.activo && (posMasBarato == NO_ENCONTRADO || prod.precio < precioMasBarato))
+        {
+            precioMasBarato = prod.precio;
+            posMasBarato = posicion;
+        }
+        posicion++;
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
+    }
+    return posMasBarato;
+}
+
+void opcionMasBarato(FILE *arch)
+{
+    Producto prod;
+    long posicion;
+
+    printf("\n\tPRODUCTO MÁS BARATO\n");
+    linea(ANCHO_LINEA, '-');
+    posicion = posicionMasBarato(arch);
+
+    if (posicion == NO_ENCONTRADO)
+        printf("No hay productos vigentes.\n");
+    else if (leerRegistro(arch, posicion, &prod)) // la función da la posición: hay que leerlo
+    {
+        encabezadoListado();
+        mostrarProducto(prod, posicion);
+    }
+}
+
+// E17
+// Molde A de máximo, pero sobre el código y SIN mirar prod.activo:
+// un código dado de baja también está ocupado (misma idea que el TODO 5).
+// Devuelve el mayor código + 1; COD_MIN si el archivo está vacío;
+// NO_ENCONTRADO si el siguiente se pasaría de COD_MAX.
+// Consigna: 104 + 1 = 105
+int codigoSiguiente(FILE *arch)
+{
+    Producto prod;
+    size_t leidos;
+    int mayor = COD_MIN - 1; // si el archivo está vacío, mayor + 1 = COD_MIN
+    int siguiente = NO_ENCONTRADO;
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1)
+    {
+        if (prod.codigo > mayor) // sin prod.activo: cuentan también los de baja
+            mayor = prod.codigo;
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
+    }
+
+    if (mayor + 1 <= COD_MAX)
+        siguiente = mayor + 1;
+
+    return siguiente;
+}
+
+// Molde: opcionAltaAutomatica, cambiando generarCodigoUnico por codigoSiguiente
+void opcionAltaConsecutiva(FILE *arch)
+{
+    Producto prod;
+    int codigo;
+
+    printf("\n\tALTA CON CÓDIGO CONSECUTIVO\n");
+    linea(ANCHO_LINEA, '-');
+    codigo = codigoSiguiente(arch);
+
+    if (codigo == NO_ENCONTRADO)
+        printf("No quedan códigos libres después del mayor (máximo %d).\n", COD_MAX);
+    else
+    {
+        printf("Código asignado: %d\n", codigo);
+        prod = ingresarProducto(codigo);
+        if (guardarAlFinal(arch, prod))
+            printf("Producto guardado.\n");
+        else
+            printf("No se pudo guardar el producto.\n");
+    }
+}
+
+// ============================= MOLDE B: BUSCAR EL PRIMERO =============================
+// rewind + lectura adelantada + while (leidos == 1 && encontrado == NO_ENCONTRADO),
+// fread en el ELSE. Lo que corta el bucle cuando lo encuentra es la bandera.
+
+// E18
+// Molde B, pero devuelve 1/0 (sí/no) en vez de la posición.
+// Truco: reusar buscarPorDescripcion (TODO 4) en vez de repetir el while: modularizar.
+// Versión larga equivalente: el TODO 4 con "existe = 1" en lugar de "encontrado = posicion".
+// Consigna: "Sprite" -> 1, "Fanta" -> 0
+int existeDescripcion(FILE *arch, const char *descripcion)
+{
+    return buscarPorDescripcion(arch, descripcion) != NO_ENCONTRADO; // != NO_ENCONTRADO = "lo encontró"
+}
+
+void opcionExisteDescripcion(FILE *arch)
+{
+    char texto[MAX_DESC];
+
+    printf("\n\t¿EXISTE UNA DESCRIPCIÓN?\n");
+    linea(ANCHO_LINEA, '-');
+    leerCadena(texto, MAX_DESC, "Descripción exacta: ");
+
+    if (existeDescripcion(arch, texto))
+        printf("Sí, existe un producto vigente llamado \"%s\".\n", texto);
+    else
+        printf("No, no hay ningún producto vigente llamado \"%s\".\n", texto);
+}
+
+// E19
+// Molde B (TODO 4) con búsqueda PARCIAL.
+// strstr(texto, pedazo) devuelve un puntero a donde aparece 'pedazo' dentro de 'texto',
+// o NULL si no aparece. Cambia: sonIguales(...) por strstr(...) != NULL.
+// strstr ya recibe const char *, así que acá NO hace falta el cast (char *) del TODO 4.
+// Consigna: "Cola" -> 0 (Coca Cola 500), "ri" -> 2 (Sprite)
+long buscarDescripcionParcial(FILE *arch, const char *pedazo)
+{
+    Producto prod;
+    size_t leidos;
+    long posicion = 0;
+    long encontrado = NO_ENCONTRADO;
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1 && encontrado == NO_ENCONTRADO)
+    {
+        if (prod.activo && strstr(prod.descripcion, pedazo) != NULL)
+            encontrado = posicion;
+        else
+        {
+            posicion++;
+            leidos = fread(&prod, sizeof(Producto), 1, arch);
+        }
+    }
+    return encontrado;
+}
+
+void opcionBuscarParcial(FILE *arch)
+{
+    char texto[MAX_DESC];
+    Producto prod;
+    long posicion;
+
+    printf("\n\tBUSCAR POR PARTE DE LA DESCRIPCIÓN\n");
+    linea(ANCHO_LINEA, '-');
+    leerCadena(texto, MAX_DESC, "Texto a buscar: ");
+    posicion = buscarDescripcionParcial(arch, texto);
+
+    if (posicion == NO_ENCONTRADO)
+        printf("Ningún producto vigente contiene \"%s\".\n", texto);
+    else if (leerRegistro(arch, posicion, &prod))
+    {
+        encabezadoListado();
+        mostrarProducto(prod, posicion);
+    }
+}
+
+// E20
+// Molde B (buscarSinStock, E12) con un parámetro.
+// Cambia: la condición (precio menor al pedido).
+// Consigna: 700 -> 2 (Sprite $650; Coca y Agua cuestan más)
+long buscarPrecioMenorA(FILE *arch, float precioMaximo)
+{
+    Producto prod;
+    size_t leidos;
+    long posicion = 0;
+    long encontrado = NO_ENCONTRADO;
+
+    rewind(arch);
+    leidos = fread(&prod, sizeof(Producto), 1, arch);
+    while (leidos == 1 && encontrado == NO_ENCONTRADO)
+    {
+        if (prod.activo && prod.precio < precioMaximo)
+            encontrado = posicion;
+        else
+        {
+            posicion++;
+            leidos = fread(&prod, sizeof(Producto), 1, arch);
+        }
+    }
+    return encontrado;
+}
+
+void opcionBuscarPrecioMenorA(FILE *arch)
+{
+    float precio;
+    Producto prod;
+    long posicion;
+
+    printf("\n\tBUSCAR EL PRIMERO CON PRECIO MENOR A...\n");
+    linea(ANCHO_LINEA, '-');
+    leerFlotante("Precio: ", &precio);
+    posicion = buscarPrecioMenorA(arch, precio);
+
+    if (posicion == NO_ENCONTRADO)
+        printf("No hay productos vigentes con precio menor a $%.2f.\n", precio);
+    else if (leerRegistro(arch, posicion, &prod))
+    {
+        encabezadoListado();
+        mostrarProducto(prod, posicion);
+    }
+}
+
+// ============================== MOLDE C: MODIFICAR UNO ==============================
+// leerRegistro -> cambiar el campo en memoria -> escribirRegistro (misma posición).
+// La OPCIÓN busca con buscarPorCodigo y le pasa la POSICIÓN a la función.
+
+// E21
+// Molde C (TODO 1). Cambia: el precio nuevo se calcula a partir del viejo.
+// Consigna: Coca $1200 con 10% -> $1080
+int aplicarDescuento(FILE *arch, long posicion, float porcentaje)
+{
+    Producto prod;
+    int modificado = 0;
+
+    if (leerRegistro(arch, posicion, &prod))
+    {
+        prod.precio = prod.precio * (1 - porcentaje / 100); // porcentaje es float: no hay división entera
+        modificado = escribirRegistro(arch, posicion, prod);
+    }
+    return modificado;
+}
+
+// Molde: opcionPrecio
+void opcionDescuento(FILE *arch)
+{
+    Producto prod;
+    long posicion;
+    float porcentaje;
+
+    printf("\n\tAPLICAR DESCUENTO\n");
+    linea(ANCHO_LINEA, '-');
+    posicion = buscarPorCodigo(arch, leerEntero("Código: "));
+
+    if (posicion == NO_ENCONTRADO)
+        printf("No existe un producto vigente con ese código.\n");
+    else if (leerRegistro(arch, posicion, &prod)) // para mostrar el precio actual
+    {
+        printf("%s - precio actual: $%.2f\n", prod.descripcion, prod.precio);
+        leerFlotante("Porcentaje de descuento: ", &porcentaje);
+        while (porcentaje <= 0 || porcentaje >= 100)
+        {
+            printf("El descuento tiene que estar entre 0 y 100 (sin incluirlos).\n");
+            leerFlotante("Porcentaje de descuento: ", &porcentaje);
+        }
+
+        if (aplicarDescuento(arch, posicion, porcentaje))
+            printf("Precio actualizado   ($%.2f -> $%.2f)\n",
+                   prod.precio, prod.precio * (1 - porcentaje / 100)); // prod sigue con el viejo
+        else
+            printf("No se pudo aplicar el descuento.\n");
+    }
+}
+
+// E22
+// Molde C (TODO 1). Cambia: el campo (stock en vez de precio).
+// Diferencia con actualizarStock (opción 5): aquella SUMA una cantidad; esta PISA el valor.
+// Consigna: 103 Sprite -> stock 0 (sirve para probar buscarSinStock y darDeBajaSinStock)
+int modificarStock(FILE *arch, long posicion, int nuevoStock)
+{
+    Producto prod;
+    int modificado = 0;
+
+    if (leerRegistro(arch, posicion, &prod))
+    {
+        prod.stock = nuevoStock;
+        modificado = escribirRegistro(arch, posicion, prod);
+    }
+    return modificado;
+}
+
+void opcionModificarStock(FILE *arch)
+{
+    Producto prod;
+    long posicion;
+    int nuevoStock;
+
+    printf("\n\tMODIFICAR STOCK (VALOR NUEVO)\n");
+    linea(ANCHO_LINEA, '-');
+    posicion = buscarPorCodigo(arch, leerEntero("Código: "));
+
+    if (posicion == NO_ENCONTRADO)
+        printf("No existe un producto vigente con ese código.\n");
+    else if (leerRegistro(arch, posicion, &prod))
+    {
+        printf("%s - stock actual: %d\n", prod.descripcion, prod.stock);
+        nuevoStock = pedirEnteroRango("Nuevo stock: ", 0, STOCK_MAX);
+
+        if (modificarStock(arch, posicion, nuevoStock))
+            printf("Stock actualizado   (%d -> %d)\n", prod.stock, nuevoStock);
+        else
+            printf("No se pudo modificar el stock.\n");
+    }
+}
+
+// ======================= MOLDE C': MODIFICAR TODOS LOS QUE CUMPLEN =======================
+// for de 0 a contarRegistros con leerRegistro + if + escribirRegistro. Devuelve cuántos cambió.
+
+// E23
+// Molde C' (aumentarPrecio, E6).
+// Cambia: la condición (vigente Y stock bajo) y el campo (stock += cantidad).
+// Consigna: límite 10, cantidad 20 -> Sprite 28, Pomelo 25; devuelve 2
+long reponerStock(FILE *arch, int limite, int cantidad)
+{
+    Producto prod;
+    long total = contarRegistros(arch); // cuántos registros hay (incluye los de baja)
+    long repuestos = 0;
+    long pos;
+
+    for (pos = 0; pos < total; pos++) // < y no <=: las posiciones van de 0 a total - 1
+    {
+        if (leerRegistro(arch, pos, &prod) && prod.activo && prod.stock < limite)
+        {
+            prod.stock = prod.stock + cantidad;
+            if (escribirRegistro(arch, pos, prod)) // solo escribo los que cambié
+                repuestos++;
+        }
+    }
+    return repuestos;
+}
+
+void opcionReponerStock(FILE *arch)
+{
+    int limite, cantidad;
+    long repuestos;
+
+    printf("\n\tREPONER STOCK BAJO\n");
+    linea(ANCHO_LINEA, '-');
+    limite = pedirEnteroRango("Reponer los que tengan stock menor a: ", 1, STOCK_MAX);
+    cantidad = pedirEnteroRango("Unidades a sumar a cada uno: ", 1, STOCK_MAX);
+    repuestos = reponerStock(arch, limite, cantidad);
+
+    if (repuestos == 0)
+        printf("No había productos vigentes con stock menor a %d.\n", limite);
+    else
+        printf("Se repuso stock a %ld productos.\n", repuestos);
+}
+
+// E24
+// Molde C' (E6). Cambia: la condición (vigente con stock 0) y el campo (activo = DADO_DE_BAJA).
+// Es como llamar a darDeBaja por cada uno, pero recorriendo todo el archivo.
+// Consigna: 0 (todos tienen stock). Para probar: dejar uno en 0 con la opción 33.
+long darDeBajaSinStock(FILE *arch)
+{
+    Producto prod;
+    long total = contarRegistros(arch);
+    long dadosDeBaja = 0;
+    long pos;
+
+    for (pos = 0; pos < total; pos++)
+    {
+        if (leerRegistro(arch, pos, &prod) && prod.activo && prod.stock == 0)
+        {
+            prod.activo = DADO_DE_BAJA;
+            if (escribirRegistro(arch, pos, prod))
+                dadosDeBaja++;
+        }
+    }
+    return dadosDeBaja;
+}
+
+void opcionBajaSinStock(FILE *arch)
+{
+    long dadosDeBaja;
+
+    printf("\n\tDAR DE BAJA A LOS QUE NO TIENEN STOCK\n");
+    linea(ANCHO_LINEA, '-');
+    dadosDeBaja = darDeBajaSinStock(arch);
+
+    if (dadosDeBaja == 0)
+        printf("No había productos vigentes sin stock.\n");
+    else
+        printf("Se dieron de baja %ld productos sin stock.\n", dadosDeBaja);
+}
+
+// ============================== MOLDE D: EXPORTAR A TEXTO ==============================
+// fopen "w" -> si != NULL: exportados = 0, rewind, recorrer con fprintf, fclose.
+// Devuelve cuántos exportó, o ERROR_ARCHIVO si no pudo crear el txt.
+
+// E25
+// Molde D (TODO 3 / E7). Cambia: sin condición de stock (todos los vigentes),
+// línea de títulos UNA vez antes del while, y se agrega el precio.
+// Consigna: títulos + 4 líneas, ej. "103;Sprite;650.00;8"
+long exportarVigentes(FILE *arch, const char *nombreTxt)
+{
+    FILE *txt;
+    Producto prod;
+    size_t leidos;
+    long exportados = ERROR_ARCHIVO; // queda así si el fopen falla
+
+    txt = fopen(nombreTxt, "w"); // "w": lo crea o lo vacía (con "a" se duplicaría)
+    if (txt != NULL)
+    {
+        exportados = 0; // recién acá: el archivo se pudo crear
+        fprintf(txt, "codigo;descripcion;precio;stock\n");
+
+        rewind(arch);
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
+        while (leidos == 1)
+        {
+            if (prod.activo)
+            {
+                fprintf(txt, "%d;%s;%.2f;%d\n", prod.codigo, prod.descripcion,
+                        prod.precio, prod.stock);
+                exportados++;
+            }
+            leidos = fread(&prod, sizeof(Producto), 1, arch);
+        }
+        fclose(txt);
+    }
+    return exportados;
+}
+
+void opcionExportarVigentes(FILE *arch)
+{
+    long exportados;
+
+    printf("\n\tEXPORTAR VIGENTES\n");
+    linea(ANCHO_LINEA, '-');
+    exportados = exportarVigentes(arch, "vigentes.txt");
+
+    if (exportados == ERROR_ARCHIVO)
+        printf("No se pudo crear vigentes.txt\n");
+    else
+        printf("Se exportaron %ld productos a vigentes.txt\n", exportados);
+}
+
+// E26
+// Molde D (TODO 3). Cambia: la condición (los dados de baja: !prod.activo).
+// Consigna: sin bajas -> 0; con 103 de baja -> 1 ("103;Sprite;8")
+long exportarDadosDeBaja(FILE *arch, const char *nombreTxt)
+{
+    FILE *txt;
+    Producto prod;
+    size_t leidos;
+    long exportados = ERROR_ARCHIVO;
+
+    txt = fopen(nombreTxt, "w");
+    if (txt != NULL)
+    {
+        exportados = 0;
+        rewind(arch);
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
+        while (leidos == 1)
+        {
+            if (!prod.activo) // == DADO_DE_BAJA
+            {
+                fprintf(txt, "%d;%s;%d\n", prod.codigo, prod.descripcion, prod.stock);
+                exportados++;
+            }
+            leidos = fread(&prod, sizeof(Producto), 1, arch);
+        }
+        fclose(txt);
+    }
+    return exportados;
+}
+
+void opcionExportarBajas(FILE *arch)
+{
+    long exportados;
+
+    printf("\n\tEXPORTAR DADOS DE BAJA\n");
+    linea(ANCHO_LINEA, '-');
+    exportados = exportarDadosDeBaja(arch, "bajas.txt");
+
+    if (exportados == ERROR_ARCHIVO)
+        printf("No se pudo crear bajas.txt\n");
+    else
+        printf("Se exportaron %ld productos dados de baja a bajas.txt\n", exportados);
+}
+
+// ============================== BINARIO A BINARIO ==============================
+
+// E27
+// Sale de compactarArchivo: copia los vigentes a OTRO .dat, pero sin remove/rename,
+// así que productos.dat queda igual.
+// Diferencias con el molde D: "wb" (binario) en vez de "w", y fwrite en vez de fprintf.
+// Consigna: 4 copiados (con 103 de baja -> 3)
+long hacerBackup(FILE *arch, const char *nombreBackup)
+{
+    FILE *backup;
+    Producto prod;
+    size_t leidos;
+    long copiados = ERROR_ARCHIVO;
+
+    backup = fopen(nombreBackup, "wb"); // "wb": binario, lo crea o lo vacía
+    if (backup != NULL)
+    {
+        copiados = 0;
+        rewind(arch);
+        leidos = fread(&prod, sizeof(Producto), 1, arch);
+        while (leidos == 1)
+        {
+            // fwrite con &prod: igual que escribirRegistro, pide la dirección
+            if (prod.activo && fwrite(&prod, sizeof(Producto), 1, backup) == 1)
+                copiados++;
+            leidos = fread(&prod, sizeof(Producto), 1, arch);
+        }
+        fclose(backup);
+    }
+    return copiados;
+}
+
+void opcionBackup(FILE *arch)
+{
+    long copiados;
+
+    printf("\n\tBACKUP DE VIGENTES\n");
+    linea(ANCHO_LINEA, '-');
+    copiados = hacerBackup(arch, "backup.dat");
+
+    if (copiados == ERROR_ARCHIVO)
+        printf("No se pudo crear backup.dat\n");
+    else
+        printf("Se copiaron %ld productos vigentes a backup.dat\n", copiados);
 }
