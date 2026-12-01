@@ -24,4 +24,9 @@ Charla por WhatsApp con el prof. Alejandro Behringer, 30/11/2026 a las 19:25.
 | Me pregunta por `utiles.h` | Explicar el `#include "utiles.h"` (comillas = busca en la carpeta del proyecto; `<>` = bibliotecas del sistema) y las guardas `#ifndef`/`#define`/`#endif` |
 
 ## Fecha
-- Mesa: **martes 1/12/2026 a la noche** (hora a confirmar).
+- Mesa: **martes 1/12/2026 a la noche**. Hora sin confirmar (al 1/12 a la tarde el profe todavía no había contestado si es a las 19).
+
+## Cómo se preparó (1/12)
+- Funciones nuevas practicadas: ver `06_ejercicios_profe.md` (E0–E10 y lista de otras posibles).
+- Repaso de los TODO con frase 🎤 y preguntas probables: ver `04_bitacora.md` → "Qué sigue".
+- En la mesa: preguntar si el `#include "utiles.h"` le sirve así o con su ruta original.
